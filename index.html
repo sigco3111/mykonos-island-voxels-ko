@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#1b5ba8" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>미코노스 복셀 섬</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loading-card">
+            <div class="loading-logo"></div>
+            <div class="loading-title">미코노스 복셀 섬</div>
+            <div class="loading-sub">꾸미기 재료를 준비하고 있어요…</div>
+            <div class="loading-bar"><div class="loading-fill" id="loading-fill"></div></div>
+            <div class="loading-status" id="loading-status">가마를 데우는 중</div>
+        </div>
+    </div>
+
+    <div id="app" class="hidden">
+        <canvas id="game-canvas" aria-label="섬 꾸미기 화면"></canvas>
+
+        <header id="title-card">
+            <div class="title-logo"></div>
+            <div class="title-text">
+                <h1>미코노스 복셀 섬</h1>
+                <p>지중해의 작은 섬 마을을 꾸며 보세요</p>
+            </div>
+        </header>
+
+        <aside id="toolbar"></aside>
+
+        <section id="palette">
+            <nav id="palette-tabs" aria-label="재료 분류"></nav>
+            <div id="palette-grid"></div>
+        </section>
+
+        <section id="hud">
+            <div class="hud-row">
+                <div class="hud-clock">
+                    <span class="sun-icon"></span>
+                    <span id="hud-time">10:42</span>
+                </div>
+            </div>
+            <div class="hud-toggles">
+                <label class="toggle"><span>그림자</span><input type="checkbox" id="toggle-ao" checked /><span class="switch"></span></label>
+                <label class="toggle"><span>격자</span><input type="checkbox" id="toggle-grid" /><span class="switch"></span></label>
+                <label class="toggle"><span>테두리</span><input type="checkbox" id="toggle-borders" checked /><span class="switch"></span></label>
+            </div>
+            <div class="hud-layers">표시 설정</div>
+        </section>
+
+        <details id="instructions" aria-label="조작 도움말">
+            <summary class="ins-summary">
+                <span class="ins-badge" aria-hidden="true">?</span>
+                <span class="ins-summary-label">조작법</span>
+                <span class="ins-summary-hint" aria-hidden="true">눌러서 열기</span>
+            </summary>
+            <div class="ins-grid ins-grid--mouse">
+                <span class="key">클릭</span><span>선택한 재료 놓기</span>
+                <span class="key">드래그</span><span>여러 칸에 연속으로 놓기</span>
+                <span class="key">우클릭</span><span>지우기</span>
+                <span class="key">우클릭 드래그</span><span>여러 칸 연속으로 지우기</span>
+                <span class="key">Shift + 드래그</span><span>화면 이동</span>
+                <span class="key">휠</span><span>확대·축소</span>
+                <span class="key">H / V</span><span>미리보기 좌우·상하 반전</span>
+                <span class="key">E</span><span>지우기 모드 켜기·끄기</span>
+                <span class="key">G</span><span>격자 켜기·끄기</span>
+                <span class="key">1-5</span><span>분류 바꾸기</span>
+                <span class="key">S / R</span><span>저장 / 초기화</span>
+            </div>
+            <div class="ins-grid ins-grid--touch">
+                <span class="key">탭</span><span>선택한 재료 놓기</span>
+                <span class="key">드래그</span><span>여러 칸에 연속으로 놓기</span>
+                <span class="key">길게 누르기</span><span>누른 칸의 물체나 지형 지우기</span>
+                <span class="key">오므리기·펴기</span><span>확대·축소</span>
+                <span class="key">두 손가락 드래그</span><span>화면 이동</span>
+                <span class="key">분류 탭</span><span>재료 분류 바꾸기</span>
+            </div>
+        </details>
+
+        <div id="toast" role="status"></div>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
